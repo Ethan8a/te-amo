@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Carta de amor interactiva</title>
+<meta name="description" content="Un retrato hecho con miles de “te amo” en 66 idiomas. Amplía, toca una frase para ver su idioma y usa la lupa o el color.">
+<meta property="og:title" content="Carta de amor interactiva">
+<meta property="og:description" content="Un retrato hecho con miles de “te amo” en 66 idiomas.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 16 12 21 12 21z' fill='%23f6a0ca'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono&family=Tinos:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Noto+Serif+KR:wght@600&family=Noto+Serif+SC:wght@600&text=%E6%84%9B%E3%81%97%E3%81%A6%E3%82%8B%EC%82%AC%EB%9E%91%ED%95%B4%E6%88%91%E7%88%B1%E4%BD%A0&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="Retrato hecho con frases te amo en 66 idiomas. Pellizca para ampliar."></canvas>
+<div class="cn" style="left:8px;top:8px;border-left-width:2px;border-top-width:2px"></div>
+<div class="cn" style="right:8px;top:8px;border-right-width:2px;border-top-width:2px"></div>
+<div class="hud" id="hL">frases <span id="nv">–</span> · idiomas <span id="nl">66</span></div>
+<div class="hud" id="hR"><span id="zm">zoom 1.0×</span>
+<span><span id="dot"></span><span id="st">MOVER</span></span></div>
+<div id="hint">Pellizca para <b>ampliar</b> · toca una frase para ver su <b>idioma</b> · elige <b>Lupa</b> o <b>Color</b> y desliza el dedo sobre la foto</div>
+
+<nav id="bar">
+  <div class="row" id="tools" role="group" aria-label="Herramienta">
+    <button data-tool="mover" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>Mover</button>
+    <button data-tool="lupa" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Lupa</button>
+    <button data-tool="color" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3z"/></svg>Color</button>
+  </div>
+  <div class="row" id="acts">
+    <button id="bStyle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span id="styleLab">Auto</span></button>
+    <button id="bTe"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Te amo</button>
+    <button id="bAll"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Ver todo</button>
+    <label id="bFoto"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>Otra foto<input id="file" type="file" accept="image/*"></label>
+  </div>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
